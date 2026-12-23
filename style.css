@@ -1,0 +1,593 @@
+body {
+
+    margin:0;
+
+    font-family:
+    "Segoe UI",
+    Arial,
+    sans-serif;
+
+    background:#f3f6fa;
+
+}
+
+#mainContainer{
+
+
+    display:flex;
+
+
+    height:75vh;
+
+
+    width:100%;
+
+
+}
+
+
+
+#control {
+
+
+    width:240px;
+
+
+    padding:15px;
+
+
+    background:#111827;
+
+
+    color:white;
+
+
+    overflow-y:auto;
+
+
+    box-sizing:border-box;
+
+
+    line-height:1.6;
+
+
+    box-shadow:
+    4px 0 12px rgba(0,0,0,0.3);
+
+
+}
+
+#control h3{
+
+
+    margin-top:20px;
+
+
+    margin-bottom:10px;
+
+
+    color:#93c5fd;
+
+
+    font-size:15px;
+
+
+    border-bottom:
+    1px solid rgba(255,255,255,0.2);
+
+
+    padding-bottom:5px;
+
+
+}
+
+#control button {
+
+
+    width:100%;
+
+
+    margin:5px 0;
+
+
+    padding:8px;
+
+
+    border:none;
+
+
+    border-radius:6px;
+
+
+    background:#2563eb;
+
+
+    color:white;
+
+
+    cursor:pointer;
+
+
+    font-size:14px;
+
+    
+    transition:0.2s;
+
+
+}
+
+
+#control button:hover{
+
+
+    background:#3b82f6;
+
+
+}
+
+
+#control button:active{
+
+
+    transform:scale(0.98);
+
+}
+
+#control button[onclick*="clear"]{
+
+
+    background:#64748b;
+
+
+}
+
+#control button[onclick*="showBindingPocket"],
+#control button[onclick*="showHydrogenBonds"],
+#control button[onclick*="highlightLigand"]{
+
+
+    background:#7c3aed;
+
+
+}
+
+#control button[onclick*="showLigand"]{
+
+
+    background:#ea580c;
+
+
+}
+
+#control input {
+
+
+    width:90%;
+
+
+    padding:6px;
+
+
+    margin:5px 0;
+
+
+    border-radius:5px;
+
+
+    border:none;
+
+
+    font-size:15px;
+
+
+}
+
+#viewerContainer{
+
+
+    flex:1;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    background:#020617;
+
+
+    border-radius:12px;
+
+
+    overflow:hidden;
+
+
+    box-shadow:
+    0 8px 20px rgba(0,0,0,0.35);
+
+
+}
+
+
+
+#viewerHeader{
+
+
+    height:40px;
+
+
+    background:#111827;
+
+
+    color:#e5e7eb;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    padding-left:15px;
+
+
+    font-size:15px;
+
+
+    font-weight:bold;
+
+
+    border-bottom:
+    1px solid #334155;
+
+}
+
+#viewer{
+
+
+    flex:1;
+
+
+    width:100%;
+
+
+    height:100%;
+
+
+    position:relative;
+
+
+    background:black;
+
+
+}
+
+
+#info{
+
+
+    padding:15px;
+
+
+    background:#e5e7eb;
+
+
+}
+
+#info h2{
+
+
+    margin-top:0;
+
+
+    color:#1e3a8a;
+
+
+}
+
+#infoContainer{
+
+
+    display:grid;
+
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+
+    gap:15px;
+
+
+}
+
+.infoColumn{
+
+
+    flex:1;
+
+    background:white;
+
+
+    padding:18px;
+
+
+    border-radius:12px;
+
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.12);
+
+
+}
+
+
+#atomInfo,
+#ligandInfo{
+
+
+    margin:15px;
+
+
+    padding:18px;
+
+
+    background:white;
+
+
+    border-radius:12px;
+
+
+    border-left:
+    5px solid #2563eb;
+
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.12);
+
+
+    font-size:16px;
+
+
+}
+
+#control::-webkit-scrollbar{
+
+
+    width:8px;
+
+
+}
+
+
+
+#control::-webkit-scrollbar-thumb{
+
+
+    background:#475569;
+
+
+    border-radius:10px;
+
+
+}
+
+/* ================================
+   Header
+================================ */
+
+
+#header{
+
+
+    height:60px;
+
+
+    background:#0f172a;
+
+
+    color:white;
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    justify-content:space-between;
+
+
+    padding:0 25px;
+
+
+    box-sizing:border-box;
+
+
+    box-shadow:
+    0 2px 8px rgba(0,0,0,0.3);
+
+
+}
+
+
+
+#title{
+
+
+    font-size:22px;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+#status{
+
+
+    font-size:15px;
+
+
+    color:#cbd5e1;
+
+
+}
+
+/* ================================
+   Control Groups
+================================ */
+
+
+.controlGroup{
+
+
+    background:#1e293b;
+
+
+    padding:15px;
+
+
+    margin-bottom:15px;
+
+
+    border-radius:12px;
+
+
+    box-shadow:
+    0 4px 12px rgba(0,0,0,0.25);
+
+
+}
+
+
+
+.controlGroup h3{
+
+
+    margin-top:0;
+
+
+    margin-bottom:12px;
+
+
+    color:#f8fafc;
+
+
+    font-size:17px;
+
+
+    border-bottom:
+    1px solid #475569;
+
+
+    padding-bottom:8px;
+
+
+}
+      
+      
+/* ==========================
+   Molecule Dashboard
+========================== */
+
+
+.dashboard{
+
+
+    background:#f8fafc;
+
+
+    border-radius:15px;
+
+
+    padding:20px;
+
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.15);
+
+
+}
+
+
+
+.dashboard h2{
+
+
+    margin-top:0;
+
+
+    color:#1e293b;
+
+
+}
+
+
+
+.dataCard{
+
+
+    background:white;
+
+
+    border-radius:10px;
+
+
+    padding:15px;
+
+
+    margin-bottom:12px;
+
+
+    display:flex;
+
+
+    flex-direction:column;
+
+
+    box-shadow:
+    0 2px 8px rgba(0,0,0,0.08);
+
+
+}
+
+
+
+.dataTitle{
+
+
+    color:#64748b;
+
+
+    font-size:14px;
+
+
+}
+
+
+
+.dataValue{
+
+
+    margin-top:5px;
+
+
+    font-size:24px;
+
+
+    font-weight:bold;
+
+
+    color:#2563eb;
+
+
+}
+       
+
+      
+
+
+

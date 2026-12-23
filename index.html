@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>3Dmol.js Molecule Viewer</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="./3Dmol-min.js"></script>
+
+
+</head>
+
+
+<body>
+
+<div id="header">
+
+
+    <div id="title">
+
+        🧬 3D Molecular Viewer
+
+    </div>
+
+
+    <div id="status">
+
+
+        PDB:
+        <span id="statusPDB">
+        -
+        </span>
+
+
+        |
+
+        Style:
+        <span id="statusStyle">
+        -
+        </span>
+
+
+        |
+
+        Mode:
+        <span id="statusMode">
+        Default
+        </span>
+
+
+    </div>
+
+
+</div>
+
+<div id="mainContainer">
+
+<div id="control">
+
+
+<div class="controlGroup">
+
+
+    <h3>
+    🧬 Molecule
+    </h3>
+
+
+    PDB ID:
+
+    <input id="pdbInput" value="1YCR">
+
+    <button onclick="loadMolecule()">
+        加载
+    </button>
+    
+    <br>
+
+
+    <label>
+        Upload PDB:
+    </label>
+
+
+    <input 
+        type="file" 
+        id="pdbFile"
+        accept=".pdb"
+    >
+
+
+    <button onclick="loadPDBFile()">
+        Load File
+    </button>
+
+
+</div>
+
+    <br>
+
+<div class="controlGroup">
+
+    <h3>
+Display Style
+</h3>
+
+
+    <button onclick="changeStyle('cartoon')">
+        Cartoon
+    </button>
+
+
+    <button onclick="changeStyle('sphere')">
+        Sphere
+    </button>
+
+
+    <button onclick="changeStyle('stick')">
+        Stick
+    </button>
+
+
+    <button onclick="changeStyle('line')">
+        Line
+    </button>
+
+    <button onclick="changeStyle('surface')">
+        Surface
+    </button>
+
+    </div>
+
+<div class="controlGroup">
+
+    <h3>
+View Control
+</h3>
+
+    <button onclick="clearSelection()">
+        Clear Selection
+    </button>
+
+    <button onclick="resetView()">
+    Reset View
+    </button>
+
+</div>
+
+<div class="controlGroup">
+
+    <h3>
+Structure Analysis
+</h3>
+
+    <button onclick="highlightStructure('helix')">
+    Highlight Helix
+    </button>
+
+
+    <button onclick="highlightStructure('sheet')">
+    Highlight Sheet
+    </button>
+
+
+    <button onclick="highlightStructure('all')">
+    Show All
+    </button>
+
+</div>
+
+<div class="controlGroup">
+
+    <h3>
+Measurement
+</h3>
+
+    <button onclick="enableDistanceMeasurement()">
+    Measure Distance
+    </button>
+
+
+<button onclick="clearDistance()">
+    Clear Distance
+</button>
+
+</div>
+
+<div class="controlGroup">
+
+<h3>
+Ligand Analysis
+</h3>
+
+<button onclick="showLigand()">
+    Show Ligand
+</button>
+
+<button onclick="highlightLigand()">
+Highlight Ligand
+</button>
+
+<button onclick="showBindingPocket()">
+Show Binding Pocket
+</button>
+
+<button onclick="showHydrogenBonds()">
+Show Hydrogen Bonds
+</button>
+
+<button onclick="clearAnalysis()">
+Clear Analysis
+</button>
+
+</div>
+
+<br>
+
+<div class="controlGroup">
+
+<h3>
+Viewer Control
+</h3>
+
+<button onclick="changeBackground('white')">
+    White
+</button>
+
+
+<button onclick="changeBackground('black')">
+    Black
+</button>
+
+
+<button onclick="changeBackground('gradient')">
+    Gradient
+</button>
+
+</div>
+
+<br>
+
+<div class="controlGroup">
+
+<h4>
+Rotation
+</h4>
+
+<button onclick="startRotate()">
+    Start Rotate
+</button>
+
+<button onclick="stopRotate()">
+    Stop Rotate
+</button>
+</div>
+
+</div>
+
+
+<div id="viewerContainer">
+
+
+    <div id="viewerHeader">
+
+
+        🔬 Molecular Visualization
+
+
+    </div>
+
+
+    <div id="viewer">
+
+
+    </div>
+
+
+</div>
+
+</div>
+
+
+<!-- ================================
+     Atom Information
+================================ -->
+
+<div id="atomInfo">
+
+    Atom Information
+
+</div>
+
+
+<!-- ================================
+     Ligand Information
+================================ -->
+
+<div id="ligandInfo">
+
+    <h3>Ligand Information</h3>
+
+    No ligand selected
+
+</div>
+
+
+<!-- ================================
+     Molecule Information
+================================ -->
+
+<div id="info" class="dashboard">
+
+    <h2>
+        🧬 Molecule Information
+    </h2>
+
+    <div id="infoContainer">
+
+        <div class="infoColumn">
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    PDB ID
+                </span>
+
+                <span class="dataValue" id="currentPDB">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Atoms
+                </span>
+
+                <span class="dataValue" id="atomCount">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Residues
+                </span>
+
+                <span class="dataValue" id="residueCount">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Chains
+                </span>
+
+                <span class="dataValue" id="chainCount">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Display Style
+                </span>
+
+                <span class="dataValue" id="currentStyle">
+                    -
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="infoColumn">
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Size X
+                </span>
+
+                <span class="dataValue" id="sizeX">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Size Y
+                </span>
+
+                <span class="dataValue" id="sizeY">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Size Z
+                </span>
+
+                <span class="dataValue" id="sizeZ">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Helix Residues
+                </span>
+
+                <span class="dataValue" id="helixCount">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Sheet Residues
+                </span>
+
+                <span class="dataValue" id="sheetCount">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Loop Residues
+                </span>
+
+                <span class="dataValue" id="loopCount">
+                    -
+                </span>
+
+            </div>
+
+            <div class="dataCard">
+
+                <span class="dataTitle">
+                    Ligands
+                </span>
+
+                <span class="dataValue" id="ligandCount">
+                    -
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="./viewer.js"></script>
+
+</body>
+
+</html>
